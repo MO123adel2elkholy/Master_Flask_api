@@ -10,4 +10,8 @@
   }
 }
 ''''
-
+* Our Flask Prject Structure Ecommerce/apps/app1/app2
+* we created our like that for modularity and Scalabilty 
+* In __init__.py file create_app  works ass Factory Function (design pattern) for creating Flask app 
+* this Enaples us from single Cooncern of responsabilty (Diffrent configuration for Diffrent APPs , Production and Development Stages  )
+* enaples us For isolation of code Base From Businnes Logic 
