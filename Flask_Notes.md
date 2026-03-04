@@ -15,3 +15,5 @@
 * In __init__.py file create_app  works ass Factory Function (design pattern) for creating Flask app 
 * this Enaples us from single Cooncern of responsabilty (Diffrent configuration for Diffrent APPs , Production and Development Stages  )
 * enaples us For isolation of code Base From Businnes Logic 
+# What is Alembic 
+* alembic is Database migration too that Enaples us to migration on Flask Ddatabase models through Flask-Migrate 

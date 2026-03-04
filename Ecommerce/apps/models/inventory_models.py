@@ -6,11 +6,11 @@ from sqlalchemy import (
     Boolean,
     Column,
     DateTime,
+    Float,
     ForeignKey,
     Integer,
     String,
     Text,
-    Float
 )
 
 from Ecommerce.apps import database as db
@@ -23,6 +23,17 @@ class Category(db.Model):
     slug = Column(String(200), unique=True, nullable=False)
     is_active = Column(Boolean, default=False)
     parent = Column(Integer, ForeignKey("category.id"))
+
+    def __repr__(self) -> str:
+        return f"<Name: {self.name}>"
+
+
+class SeasonEvent(db.Model):
+    __tablename__ = "seasonevent"
+    id = Column(Integer, primary_key=True)
+    name = Column(String(200), unique=True, nullable=False)
+    started_at = Column(DateTime)
+    ended_at = Column(DateTime)
 
     def __repr__(self) -> str:
         return f"<Name: {self.name}>"
@@ -45,13 +56,16 @@ class Product(db.Model):
     )
     category = Column(Integer, ForeignKey("category.id"))
     Stock_status = Column(String(200), default="Out_Of_Stock")
+    seasonevent_id = parent = Column(
+        Integer, ForeignKey("seasonevent.id"), nullable=True
+    )
 
     def __repr__(self) -> str:
         return f"<Name: {self.name}>"
 
 
 class ProductLine(db.Model):
-    __tablename__ = "productLine"
+    __tablename__ = "productline"
     id = Column(Integer, primary_key=True)
     sku = Column(
         String(36), unique=True, nullable=False, default=lambda: str(uuid.uuid4())
@@ -73,15 +87,14 @@ class ProductLine(db.Model):
         return f"<Name: {self.sku}>"
 
 
-
-
 class ProductImage(db.Model):
-    __tablename__ = "ProductImage"
+    __tablename__ = "productimage"
     id = Column(Integer, primary_key=True)
     alt_text = Column(String(200), unique=True, nullable=False)
     url = Column(String(200), unique=True, nullable=False)
     is_active = Column(Boolean, default=False)
+    order = Column(Integer)
     productline_id = Column(Integer, ForeignKey("productLine.id"))
 
     def __repr__(self) -> str:
-        return f"<Name: {self.alt_text}>"
+        return f"<productImage: {self.alt_text}>"

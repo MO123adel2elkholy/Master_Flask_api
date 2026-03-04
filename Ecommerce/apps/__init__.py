@@ -3,10 +3,12 @@ import os
 import sqlalchemy as DataBase
 from dotenv import load_dotenv
 from flask import Flask
+from flask_migrate import Migrate
 from flask_sqlalchemy import SQLAlchemy
 
 load_dotenv()
 database = SQLAlchemy()
+database_migratins = Migrate()
 print("Project Started  ")
 
 
@@ -22,3 +24,5 @@ def create_app(config_type=os.getenv("Gonfig_Type")):
 
 def initialize_extensions(app):
     database.init_app(app=app)
+    database_migratins.init_app(app=app, database=database)
+    from Ecommerce.apps.models import inventory_models  # noqa: F401
