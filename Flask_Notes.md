@@ -25,3 +25,7 @@
 
 # What is Marshmallow 
 * Marshmallow is Python  Packe for Data serealization bulit on flask
+
+
+# what is apifairy 
+* apifairy is minimal framework buit on flask to Enaples Rest opertions in easy way unlike marshmallow  which we do this in complicated way 
