@@ -17,3 +17,4 @@
 * enaples us For isolation of code Base From Businnes Logic 
 # What is Alembic 
 * alembic is Database migration too that Enaples us to migration on Flask Ddatabase models through Flask-Migrate 
+
