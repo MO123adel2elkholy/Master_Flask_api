@@ -18,3 +18,7 @@
 # What is Alembic 
 * alembic is Database migration too that Enaples us to migration on Flask Ddatabase models through Flask-Migrate 
 
+# what is Flask blue Print 
+
+ blueprint makes our app more modular and easy to manitains and sacaling 
+

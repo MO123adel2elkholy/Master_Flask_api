@@ -237,3 +237,13 @@ class Product_ProductType(db.Model):
     id = Column(Integer, primary_key=True)
     producttype_id = Column(Integer, ForeignKey("producttype.id"))
     product_id = Column(Integer, ForeignKey("product.id"))
+
+
+# assining Many to Many Relationship 
+class ProductLine_Attribute(db.Model):
+    __tablename__ = "productLine_attribute"
+    id = Column(Integer, primary_key=True)
+    attribute_id = Column(Integer, ForeignKey("attribute.id"))
+    productline_id = Column(Integer, ForeignKey("productline.id"))
+    
+    

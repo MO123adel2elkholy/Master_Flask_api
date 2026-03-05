@@ -47,5 +47,14 @@ def create_app(config_type=os.getenv("Config_Type")):
     database_migrations.init_app(app, database)
 
     from Ecommerce.apps.models import inventory_models # noqa: F401
+    register_blueprint(app)
 
     return app
+
+
+def register_blueprint(app):
+
+    from  Ecommerce.apps.inventory import inventory_category_api_blueprint  # noqa: F401                       # noqa: F401
+
+    app.register_blueprint(inventory_category_api_blueprint ,url_prefix="/api")
+
