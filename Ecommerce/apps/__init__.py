@@ -35,10 +35,12 @@ from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 import os 
 from flask_marshmallow import Marshmallow
+from apifairy import APIFairy
 
 database = SQLAlchemy()
 database_migrations = Migrate()
 marshmallow = Marshmallow()
+apifairyobj = APIFairy()
 def create_app(config_type=os.getenv("Config_Type")):
     app = Flask(__name__)
 
@@ -50,6 +52,8 @@ def create_app(config_type=os.getenv("Config_Type")):
     from Ecommerce.apps.models import inventory_models # noqa: F401
     marshmallow.init_app(app)
     register_blueprint(app)
+    apifairyobj.init_app(app)
+
 
     return app
 
